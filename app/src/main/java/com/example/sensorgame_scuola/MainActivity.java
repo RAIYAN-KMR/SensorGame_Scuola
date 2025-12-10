@@ -232,17 +232,17 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                // Chiudi il dialog, il nemico rimane e puoi combatterlo di nuovo
-                enemyInCombatRadius[enemyIndex] = false; // Reset per permettere nuovo popup
+                // Chiudi il nemico rimane e puoi combatterlo di nuovo
+                enemyInCombatRadius[enemyIndex] = false; // Reset
                 dialog.dismiss();
             }
         });
 
-        // Se il dialog viene chiuso per altri motivi, resetta comunque
+        // dialog  chiuso  altri motivi resetta comunque
         builder.setOnDismissListener(new DialogInterface.OnDismissListener() {
             @Override
             public void onDismiss(DialogInterface dialog) {
-                enemyInCombatRadius[enemyIndex] = false; // Reset per sicurezza
+                enemyInCombatRadius[enemyIndex] = false;
             }
         });
 
@@ -261,26 +261,25 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                 int defeatedEnemyIndex = data.getIntExtra("DEFEATED_ENEMY_INDEX", -1);
 
                 if (defeatedEnemyIndex != -1 && defeatedEnemyIndex < NUM_ENEMIES) {
-                    // 1. Lo segna come morto
+
                     enemyAlive[defeatedEnemyIndex] = false;
 
-                    // 2. Lo fa sparire dalla mappa
+
                     enemies[defeatedEnemyIndex].setVisibility(android.view.View.INVISIBLE);
 
-                    // 3. Resetta il raggio di combattimento
+
                     enemyInCombatRadius[defeatedEnemyIndex] = false;
 
-                    // Debug: mostra che è stato rimosso
+
                     debugText.setText("Nemico " + (defeatedEnemyIndex + 1) + " eliminato!");
                 }
             }
-            // Se resultCode == RESULT_CANCELED, il nemico è sopravvissuto (sconfitta o ritirata)
-            // Non fare nulla, il nemico rimane visibile
+
         }
     }
 
     @Override
     public void onAccuracyChanged(Sensor sensor, int accuracy) {
-        // Non ci serve per ora
+
     }
 }
