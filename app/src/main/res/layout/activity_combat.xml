@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF1a1a2e"
+    tools:context=".CombatActivity">
+
+    <!-- IMMAGINE DEL NEMICO -->
+    <ImageView
+        android:id="@+id/enemyImage"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginTop="50dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="Nemico"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- INDICATORE DEL TURNO -->
+    <TextView
+        android:id="@+id/turnIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="20dp"
+        android:text="TUO TURNO"
+        android:textSize="18sp"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- SPLASH ART EROE-->
+    <ImageView
+        android:id="@+id/heroImage"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="20dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/hero"
+        android:contentDescription="Eroe"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- BOTTONI ATTACCO -->
+    <LinearLayout
+        android:id="@+id/attackButtonsLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="30dp"
+        android:orientation="vertical"
+        android:gravity="end"
+        android:spacing="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- BOTTONE ATTACCO NORMALE -->
+        <Button
+            android:id="@+id/attackButton"
+            android:layout_width="150dp"
+            android:layout_height="60dp"
+            android:text="ATTACCO 25"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#FF6B6B"
+            android:textColor="#FFFFFF" />
+
+        <!-- BOTTONE SUPER ATTACCO -->
+        <Button
+            android:id="@+id/superAttackButton"
+            android:layout_width="150dp"
+            android:layout_height="60dp"
+            android:text="SUPER ATTACCO 50"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#FFA726"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+
+    <!-- BARRA VITA NEMICO-->
+    <ProgressBar
+        android:id="@+id/enemyHealthBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="200dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="10dp"
+        android:max="100"
+        android:progress="100"
+        android:progressTint="#00FF00"
+        android:background="#444444"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/enemyImage" />
+
+    <!-- TESTO VITA NEMICO -->
+    <TextView
+        android:id="@+id/enemyHealthText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="HP: 100/100"
+        android:textColor="#FFFFFF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/enemyHealthBar" />
+
+    <!-- BARRA VITA EROE -->
+    <ProgressBar
+        android:id="@+id/heroHealthBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="200dp"
+        android:layout_height="20dp"
+        android:layout_marginBottom="10dp"
+        android:max="100"
+        android:progress="100"
+        android:progressTint="#4ECDC4"
+        android:background="#444444"
+        app:layout_constraintBottom_toTopOf="@id/heroImage"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- TESTO VITA EROE -->
+    <TextView
+        android:id="@+id/heroHealthText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="5dp"
+        android:text="HP: 100/100"
+        android:textColor="#FFFFFF"
+        app:layout_constraintBottom_toTopOf="@id/heroHealthBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
