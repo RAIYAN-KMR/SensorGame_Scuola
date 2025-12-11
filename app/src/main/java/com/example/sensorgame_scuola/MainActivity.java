@@ -66,7 +66,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         int[] enemyIds = {R.id.enemy1, R.id.enemy2, R.id.enemy3};
         for (int i = 0; i < NUM_ENEMIES; i++) {
             enemies[i] = findViewById(enemyIds[i]);
-            enemyAlive[i] = true; // Tutti i nemici iniziano vivi
+            enemyAlive[i] = true;
             enemyInCombatRadius[i] = false;
         }
 
@@ -93,7 +93,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         sensorManager.unregisterListener(this);
     }
 
-    // CHIAMATO OGNI VOLTA CHE UN SENSORE INVIA NUOVI DATI
+    // CHIAMATa OGNI VOLTA CHE UN SENSORE INVIA NUOVI DATI
     @Override
     public void onSensorChanged(SensorEvent event) {
         if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
@@ -110,7 +110,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         }
     }
 
-    // ROTAZIONE & MOVIMENTO
+    // ROTAZIONE  MOVIMENTO
     private void updateHeroPositionAndRotation() {
         // ROTAZIONE
         float[] rotationMatrix = new float[9];
@@ -121,13 +121,13 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             float azimuthRad = orientation[0];
             heroAngle = (float) Math.toDegrees(azimuthRad);
 
-            // Converti in gradi 0-360
+            // Conve
             if (heroAngle < 0) heroAngle += 360;
 
             heroView.setRotation(heroAngle);
         }
 
-        // MOVIMENTO (INCLINAZIONE)
+        // inclinazione
         float tiltForward = -lastAccelData[1];
         float deadZone = 1.0f;
 
@@ -141,7 +141,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             heroX += moveX;
             heroY += moveY;
 
-            // Mantieni l'eroe sullo schermo
+            //eroe sullo schermo
             float maxX = findViewById(R.id.mapBackground).getWidth() - heroView.getWidth();
             float maxY = findViewById(R.id.mapBackground).getHeight() - heroView.getHeight();
 
@@ -150,7 +150,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             if (heroY < 0) heroY = 0;
             if (heroY > maxY) heroY = maxY;
 
-            // posizione freccia
+            // pos  freccia
             heroView.setX(heroX);
             heroView.setY(heroY);
         }
@@ -173,7 +173,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
 
         for (int i = 0; i < NUM_ENEMIES; i++) {
             if (!enemyAlive[i]) {
-                continue; // Nemico già sconfitto
+                continue;
             }
 
             // Calcola il centro del nemico
@@ -189,11 +189,11 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             // Se la distanza è minore del raggio di combattimento
             if (distance < COMBAT_RADIUS) {
                 if (!enemyInCombatRadius[i]) {
-                    //mostra popup
+
                     enemyInCombatRadius[i] = true;
                     showCombatDialog(i);
                 }
-                // Se sei già nel raggio  non fare niente
+                // Se nel raggio  nada
             } else {
                 // Se esci dal raggio  resetta lo stato
                 enemyInCombatRadius[i] = false;
@@ -203,7 +203,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
 
     // MOSTRA IL POPUP DI COMBATTIMENTO
     private void showCombatDialog(final int enemyIndex) {
-        // Crea un AlertDialog
+
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("⚔️ Combattimento!");
         builder.setMessage("Vuoi combattere il nemico?");
@@ -225,20 +225,20 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                 startActivityForResult(intent, REQUEST_CODE_COMBAT);
 
 
-                enemyInCombatRadius[enemyIndex] = false; // Reset dello stato
+                enemyInCombatRadius[enemyIndex] = false;
             }
         });
 
         builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                // Chiudi il nemico rimane e puoi combatterlo di nuovo
+
                 enemyInCombatRadius[enemyIndex] = false; // Reset
                 dialog.dismiss();
             }
         });
 
-        // dialog  chiuso  altri motivi resetta comunque
+
         builder.setOnDismissListener(new DialogInterface.OnDismissListener() {
             @Override
             public void onDismiss(DialogInterface dialog) {
@@ -257,7 +257,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         // Controlla se è il risultato del nostro combattimento
         if (requestCode == REQUEST_CODE_COMBAT) {
             if (resultCode == RESULT_OK && data != null) {
-                // Prende l'indice del nemico sconfitto
+                // ind nemico sconfitto
                 int defeatedEnemyIndex = data.getIntExtra("DEFEATED_ENEMY_INDEX", -1);
 
                 if (defeatedEnemyIndex != -1 && defeatedEnemyIndex < NUM_ENEMIES) {

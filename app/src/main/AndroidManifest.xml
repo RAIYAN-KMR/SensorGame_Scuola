@@ -22,7 +22,6 @@
             </intent-filter>
         </activity>
 
-        <!-- AGGIUNGI QUESTA RIGA -->
         <activity
             android:name=".CombatActivity"
             android:screenOrientation="portrait"

@@ -11,14 +11,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class CombatActivity extends AppCompatActivity {
 
-    // Elementi UI
+    // elementi UI
     private ImageView enemyImage;
     private TextView turnIndicator;
     private ProgressBar enemyHealthBar, heroHealthBar;
     private TextView enemyHealthText, heroHealthText;
     private Button attackButton, superAttackButton;
 
-    // Stato del combattimento
+    // stato del combattimento
     private int enemyIndex;
     private int enemyHealth = 100;
     private int heroHealth = 100;
@@ -29,10 +29,10 @@ public class CombatActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_combat);
 
-        //Prendi l'indice del nemico dalla mappa
+        //prendi l'indice del nemico dalla mappa
         enemyIndex = getIntent().getIntExtra("ENEMY_INDEX", 0);
 
-        //  Collega tutti gli elementi del layout
+        //cccollega tutti gli elementi del layout
         enemyImage = findViewById(R.id.enemyImage);
         turnIndicator = findViewById(R.id.turnIndicator);
         enemyHealthBar = findViewById(R.id.enemyHealthBar);
@@ -42,7 +42,7 @@ public class CombatActivity extends AppCompatActivity {
         attackButton = findViewById(R.id.attackButton);
         superAttackButton = findViewById(R.id.superAttackButton);
 
-        //Carica l'immagine corretta del nemico
+        //carica l'immagine corretta del nemico
         if (enemyIndex == 0) {
             enemyImage.setImageResource(R.drawable.reddemon);
         } else if (enemyIndex == 1) {
@@ -57,13 +57,13 @@ public class CombatActivity extends AppCompatActivity {
 
         attackButton.setOnClickListener(v -> {
             if (isPlayerTurn) {
-                playerAttack(25); // Attacco normale: 25 danni
+                playerAttack(25); //attacco normale: 25 danni
             }
         });
 
         superAttackButton.setOnClickListener(v -> {
             if (isPlayerTurn) {
-                playerAttack(50); // Super attacco: 50 danni
+                playerAttack(50); //super attacco: 50 danni
             }
         });
     }
@@ -79,7 +79,7 @@ public class CombatActivity extends AppCompatActivity {
 
 
         if (enemyHealth <= 0) {
-            endBattle(true); // VITTORIA
+            endBattle(true); // victory!!!!!! re:0 ref
             return;
         }
 
@@ -105,7 +105,7 @@ public class CombatActivity extends AppCompatActivity {
 
 
         if (heroHealth <= 0) {
-            endBattle(false); // SCONFITTA
+            endBattle(false); // SCONFITTA quack quack quack
             return;
         }
 
@@ -124,7 +124,7 @@ public class CombatActivity extends AppCompatActivity {
         heroHealthText.setText("HP: " + heroHealth + "/100");
     }
 
-    // FINE BATTAGLIA
+    // fin BATTAGLIA
     private void endBattle(boolean playerWon) {
         attackButton.setEnabled(false);
         superAttackButton.setEnabled(false);
@@ -136,7 +136,7 @@ public class CombatActivity extends AppCompatActivity {
             Intent resultIntent = new Intent();
             resultIntent.putExtra("DEFEATED_ENEMY_INDEX", enemyIndex);
 
-            //QUESTO NEMICO È MORTO
+            //QUESTO NEMICO È MORTO true power fantasy
             setResult(RESULT_OK, resultIntent);
 
         } else {

@@ -62,7 +62,7 @@
         android:src="@drawable/blackdemon"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-    <!-- TESTO DEBUG -->
+
     <TextView
         android:id="@+id/debugText"
         android:layout_width="wrap_content"
